@@ -1,56 +1,124 @@
-# golink
+<div align="center">
 
-> Minimal URL shortener written in Go. No frameworks. No dependencies. Just `net/http`.
+# 🔗 GoLink
 
-![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat-square&logo=go&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-gray?style=flat-square)
+### Minimal URL Shortener built with Go
+
+Convert long URLs into clean, shareable short links.
+Built using **pure Go** with **zero external dependencies**.
+
+<br>
+
+![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?style=for-the-badge\&logo=go\&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-gray?style=for-the-badge)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e?style=for-the-badge)
+![Storage](https://img.shields.io/badge/Storage-JSON-f59e0b?style=for-the-badge)
+
+</div>
 
 ---
 
-## install & run
+## 📸 Preview
+
+![alt text](image.png)
+
+---
+
+## ✨ Features
+
+| Feature               | Description                        |
+| --------------------- | ---------------------------------- |
+| 🔗 URL Shortening     | Convert long URLs into short links |
+| ⚡ Fast                | Built with Go's `net/http`         |
+| 💾 Persistent Storage | Links stored in `links.json`       |
+| 🧩 Zero Dependencies  | Uses only the Go standard library  |
+| 🎨 Clean UI           | Minimal HTML + CSS interface       |
+
+---
+
+## 🚀 Quick Start
+
+Clone and run the project in seconds.
 
 ```bash
 git clone https://github.com/yourusername/golink-url-shortener.git
 cd golink-url-shortener
 go run main.go
-# → http://localhost:8080
 ```
 
-no `go.mod`, no `npm install`. just Go.
+Open your browser:
+
+```
+http://localhost:8080
+```
+
+No frameworks.
+No package managers.
+Just Go.
 
 ---
 
-## how it works
+## 🧠 How It Works
+
+1. User submits a long URL.
+2. Go generates a random short code.
+3. The code + URL are saved to `links.json`.
+4. Visiting `/r/{code}` redirects to the original URL.
+
+Example:
 
 ```
-POST /shorten        body: url=https://example.com
-                     → generates code e.g. aB3xK2
-                     → saves to links.json
-                     → redirects to /
+Original URL
+https://github.com/yourusername/golink-url-shortener
 
-GET  /r/{code}       → 301 to original URL
-GET  /               → renders index.html with all links
+Short URL
+http://localhost:8080/r/aB3xK2
 ```
 
-storage is a flat JSON file:
+---
+
+## 🌐 Routes
+
+| Method | Route       | Description                |
+| ------ | ----------- | -------------------------- |
+| `GET`  | `/`         | Homepage showing all links |
+| `POST` | `/shorten`  | Create a new short link    |
+| `GET`  | `/r/{code}` | Redirect to original URL   |
+
+---
+
+## 📦 Storage
+
+All links are saved inside **links.json**.
+
+Example:
 
 ```json
 [
-  { "code": "aB3xK2", "url": "https://example.com" },
-  { "code": "xZ9qR1", "url": "https://github.com" }
+  { "code": "aB3xK2", "url": "https://github.com" },
+  { "code": "xZ9qR1", "url": "https://example.com/very/long/path" }
 ]
 ```
 
+This means:
+
+* No database
+* No migrations
+* Easy portability
+
 ---
 
-## structure
+## 📁 Project Structure
 
 ```
 golink-url-shortener/
-├── main.go          → server, routes, handlers, storage
-├── links.json       → persistent url store (auto-created)
+│
+├── main.go
+├── links.json
+│
 ├── templates/
-│   └── index.html   → go template UI
+│   └── index.html
+│
 └── static/
     └── css/
         └── style.css
@@ -58,30 +126,37 @@ golink-url-shortener/
 
 ---
 
-## stack
+## ⚙️ Tech Stack
 
-```
-language   Go 1.21+
-server     net/http
-templates  html/template
-storage    encoding/json → links.json
-frontend   HTML + CSS (no JS frameworks)
-```
-
----
-
-## roadmap
-
-```
-[ ] custom short codes
-[ ] click tracking
-[ ] link expiry / TTL
-[ ] SQLite backend
-[ ] Docker support
-```
+| Layer     | Technology    |
+| --------- | ------------- |
+| Language  | Go 1.21+      |
+| Server    | net/http      |
+| Templates | html/template |
+| Storage   | encoding/json |
+| Frontend  | HTML5 + CSS3  |
 
 ---
 
-## license
+## 🗺 Roadmap
 
-[MIT](LICENSE)
+* [ ] Custom short URLs
+* [ ] Click analytics
+* [ ] Link expiration
+* [ ] SQLite support
+* [ ] Docker deployment
+* [ ] REST API
+
+---
+
+## 📜 License
+
+MIT License — free to use, modify, and distribute.
+
+---
+
+<div align="center">
+
+Built with ❤️ using **Go**
+
+</div>

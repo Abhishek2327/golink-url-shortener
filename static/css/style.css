@@ -13,8 +13,6 @@ body {
     justify-content: center;
 }
 
-/* Container Card */
-
 .container {
     width: 650px;
     background: white;
@@ -29,26 +27,13 @@ body {
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
 }
 
-/* Title */
-
 h1 {
     text-align: center;
     margin-bottom: 25px;
     font-size: 32px;
     color: #2c3e50;
+    letter-spacing: 1px;
 }
-
-h1 span {
-    color: #00ADD8;
-}
-
-/* Golang Color */
-
-.link {
-    color: #2c3e50;
-}
-
-/* Form */
 
 form {
     display: flex;
@@ -62,35 +47,31 @@ input {
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 14px;
-    transition: 0.2s;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
 input:focus {
     outline: none;
-    border-color: #00ADD8;
-    box-shadow: 0 0 0 3px rgba(0, 173, 216, 0.15);
+    border-color: #0077ff;
+    box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.15);
 }
 
-/* Button */
-
 button {
-    background: #00ADD8;
+    background: linear-gradient(135deg, #0077ff, #005ad1);
     color: white;
     border: none;
     padding: 12px 22px;
     border-radius: 8px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 button:hover {
-    background: #008fb3;
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(0, 173, 216, 0.3);
+    box-shadow: 0 6px 15px rgba(0, 119, 255, 0.3);
 }
-
-/* Links */
 
 h2 {
     margin-bottom: 15px;
@@ -103,23 +84,30 @@ ul {
 
 li {
     background: #f9fafc;
-    padding: 12px 14px;
-    border-radius: 8px;
+    padding: 10px 14px;
+    border-radius: 6px;
     margin-bottom: 10px;
     border: 1px solid #eee;
-    transition: 0.2s;
+    transition: background 0.2s ease;
 }
 
 li:hover {
-    background: #eef9fc;
+    background: #eef4ff;
 }
 
 a {
-    color: #00ADD8;
+    color: #0077ff;
     text-decoration: none;
     font-weight: 500;
 }
 
 a:hover {
     text-decoration: underline;
+}
+
+.go {
+    background: linear-gradient(90deg, #00ADD8, #007D9C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
 }
