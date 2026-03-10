@@ -1,166 +1,87 @@
-<div align="center">
+# golink
 
-<br/>
-
-```
- ██████╗  ██████╗ ██╗     ██╗███╗   ██╗██╗  ██╗
-██╔════╝ ██╔═══██╗██║     ██║████╗  ██║██║ ██╔╝
-██║  ███╗██║   ██║██║     ██║██╔██╗ ██║█████╔╝ 
-██║   ██║██║   ██║██║     ██║██║╚██╗██║██╔═██╗
-╚██████╔╝╚██████╔╝███████╗██║██║ ╚████║██║  ██╗
- ╚═════╝  ╚═════╝ ╚══════╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝
-```
-
-**A minimal, zero-dependency URL shortener — written entirely in Go.**
-
-<br/>
+> Minimal URL shortener written in Go. No frameworks. No dependencies. Just `net/http`.
 
 ![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat-square&logo=go&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Active-6366f1?style=flat-square)
-![Standard Library](https://img.shields.io/badge/Deps-Zero%20External-f59e0b?style=flat-square)
-
-<br/>
-
-</div>
+![License](https://img.shields.io/badge/License-MIT-gray?style=flat-square)
 
 ---
 
-## Overview
+## install & run
 
-GoLink converts long, unwieldy URLs into clean short links — no databases, no frameworks, no overhead. A pure Go web server using only the standard library, persisting data as flat JSON.
+```bash
+git clone https://github.com/yourusername/golink-url-shortener.git
+cd golink-url-shortener
+go run main.go
+# → http://localhost:8080
+```
 
-```
-https://github.com/some/very/long/path/to/a/repository  →  localhost:8080/r/aB3xK2
-```
+no `go.mod`, no `npm install`. just Go.
 
 ---
 
-## Features
-
-| | |
-|---|---|
-| ⚡ **Instant shortening** | Paste a URL, get a short code immediately |
-| 🔀 **Auto code generation** | Random 6-character alphanumeric codes |
-| 💾 **Persistent storage** | All links survive server restarts via `links.json` |
-| 🌐 **Live redirects** | `/r/{code}` resolves and redirects in milliseconds |
-| 🧱 **Zero dependencies** | Built on Go's `net/http` — nothing else |
-| 🖥️ **Clean frontend** | Minimal HTML/CSS interface, no JavaScript frameworks |
-
----
-
-## Tech Stack
+## how it works
 
 ```
-Backend    →  Go (net/http, encoding/json, math/rand)
-Frontend   →  HTML5 + CSS3 (Go templates)
-Storage    →  JSON flat file
-Runtime    →  Any platform with Go 1.21+
+POST /shorten        body: url=https://example.com
+                     → generates code e.g. aB3xK2
+                     → saves to links.json
+                     → redirects to /
+
+GET  /r/{code}       → 301 to original URL
+GET  /               → renders index.html with all links
+```
+
+storage is a flat JSON file:
+
+```json
+[
+  { "code": "aB3xK2", "url": "https://example.com" },
+  { "code": "xZ9qR1", "url": "https://github.com" }
+]
 ```
 
 ---
 
-## Project Structure
+## structure
 
 ```
 golink-url-shortener/
-│
-├── main.go               ← Server, routing, handlers, storage logic
-├── links.json            ← Persistent URL store (auto-created)
-│
+├── main.go          → server, routes, handlers, storage
+├── links.json       → persistent url store (auto-created)
 ├── templates/
-│   └── index.html        ← Main UI (Go template)
-│
-├── static/
-│   └── css/
-│       └── style.css     ← Stylesheet
-│
-└── README.md
+│   └── index.html   → go template UI
+└── static/
+    └── css/
+        └── style.css
 ```
 
 ---
 
-## Getting Started
-
-**Prerequisites:** Go 1.21 or newer — [download here](https://go.dev/dl/)
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/yourusername/golink-url-shortener.git
-cd golink-url-shortener
-
-# 2. Start the server
-go run main.go
-
-# 3. Open in your browser
-open http://localhost:8080
-```
-
-No `go mod tidy`, no `npm install`, no setup scripts. It just runs.
-
----
-
-## How It Works
+## stack
 
 ```
-[User] ──submits URL──▶ [POST /shorten]
-                              │
-                    Generate short code (e.g. aB3xK2)
-                              │
-                    Save to links.json { code: originalURL }
-                              │
-                    Return short link to user
-                              
-[User] ──visits /r/aB3xK2──▶ [GET /r/{code}]
-                              │
-                    Lookup code in links.json
-                              │
-                    HTTP 301 Redirect ──▶ Original URL
+language   Go 1.21+
+server     net/http
+templates  html/template
+storage    encoding/json → links.json
+frontend   HTML + CSS (no JS frameworks)
 ```
 
 ---
 
-## API Reference
+## roadmap
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/` | Render the homepage |
-| `POST` | `/shorten` | Accept a URL, return a short code |
-| `GET` | `/r/{code}` | Redirect to the original URL |
-
----
-
-## Learning Goals
-
-This project was built to explore:
-
-- Structuring a full-stack web app using **only the Go standard library**
-- Registering and handling **HTTP routes** with `net/http`
-- Rendering dynamic pages with **Go's `html/template`**
-- Parsing and validating **HTML form submissions**
-- Reading and writing **JSON files** for lightweight persistence
-- Keeping a Go project **clean, minimal, and self-contained**
+```
+[ ] custom short codes
+[ ] click tracking
+[ ] link expiry / TTL
+[ ] SQLite backend
+[ ] Docker support
+```
 
 ---
 
-## Roadmap
+## license
 
-- [ ] Custom short codes (user-defined)
-- [ ] Click analytics per link
-- [ ] Link expiry / TTL support
-- [ ] SQLite storage option
-- [ ] Docker support
-
----
-
-## License
-
-Released under the [MIT License](LICENSE). Free to use, modify, and distribute.
-
----
-
-<div align="center">
-
-Built with Go &nbsp;·&nbsp; No frameworks harmed in the making of this project
-
-</div>
+[MIT](LICENSE)
