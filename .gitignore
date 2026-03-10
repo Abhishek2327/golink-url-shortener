@@ -1,0 +1,9 @@
+# System / personal files
+.bash_history
+.claude.json
+.claude.json.backup.*
+.condarc
+adbkey
+adbkey.pub
+analytics.settings
+sdkbin-*
