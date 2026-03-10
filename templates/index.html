@@ -1,174 +1,27 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GoLink - URL Shortener</title>
-    <style>
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: linear-gradient(135deg, #eef2f7, #d9e4f5);
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 40px 20px;
-      }
-
-      .container {
-        width: 100%;
-        max-width: 650px;
-        background: white;
-        padding: 40px;
-        border-radius: 14px;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .container:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-      }
-
-      h1 {
-        text-align: center;
-        margin-bottom: 25px;
-        font-size: 32px;
-        color: #2c3e50;
-        letter-spacing: 1px;
-      }
-
-      form {
-        display: flex;
-        gap: 12px;
-        margin-bottom: 25px;
-      }
-
-      input {
-        flex: 1;
-        padding: 12px 15px;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        font-size: 14px;
-        transition: border 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      input:focus {
-        outline: none;
-        border-color: #00ADD8;
-        box-shadow: 0 0 0 3px rgba(0, 173, 216, 0.15);
-      }
-
-      button {
-        background: linear-gradient(135deg, #00ADD8, #007D9C);
-        color: white;
-        border: none;
-        padding: 12px 22px;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-        white-space: nowrap;
-      }
-
-      button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 15px rgba(0, 173, 216, 0.35);
-      }
-
-      h2 {
-        margin-bottom: 15px;
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: #bbb;
-      }
-
-      ul {
-        list-style: none;
-      }
-
-      li {
-        background: #f9fafc;
-        padding: 10px 14px;
-        border-radius: 6px;
-        margin-bottom: 10px;
-        border: 1px solid #eee;
-        transition: background 0.2s ease;
-      }
-
-      li:hover {
-        background: #eef9fd;
-      }
-
-      a {
-        color: #00ADD8;
-        text-decoration: none;
-        font-weight: 500;
-      }
-
-      a:hover {
-        text-decoration: underline;
-      }
-
-      .go {
-        background: linear-gradient(90deg, #00ADD8, #007D9C);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 800;
-      }
-
-      .link {
-        color: #2c3e50;
-      }
-
-      .empty {
-        text-align: center;
-        padding: 24px;
-        font-size: 0.875rem;
-        color: #ccc;
-        border: 1.5px dashed #e4e8f0;
-        border-radius: 8px;
-      }
-    </style>
-  </head>
-
-  <body>
-    <div class="container">
-      <h1><span class="go">Go</span><span class="link">Link</span> 🔗</h1>
-
-      <form action="/shorten" method="POST">
-        <input
-          type="url"
-          name="url"
-          placeholder="Paste your long URL here..."
-          required
-        />
-        <button type="submit">Shorten</button>
-      </form>
-
-      {{if .}}
-        <h2>Generated Links</h2>
-        <ul>
-          {{range .}}
-          <li>
-            <a href="/r/{{.Code}}" target="_blank">
-              http://localhost:8080/r/{{.Code}}
-            </a>
-          </li>
-          {{end}}
-        </ul>
-      {{else}}
-        <div class="empty">No links yet — paste a URL above to get started.</div>
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GoLink</title>
+  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Segoe UI",sans-serif;background:linear-gradient(135deg,#eef2f7,#d9e4f5);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.container{width:100%;max-width:620px;background:#fff;padding:40px;border-radius:14px;box-shadow:0 15px 40px rgba(0,0,0,.1)}h1{text-align:center;font-size:2rem;margin-bottom:24px}form{display:flex;gap:8px;margin-bottom:24px}input{flex:1;padding:11px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none}input:focus{border-color:#00ADD8;box-shadow:0 0 0 3px rgba(0,173,216,.15)}button{padding:11px 20px;background:#00ADD8;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}button:hover{background:#007D9C}ul{list-style:none;display:flex;flex-direction:column;gap:8px}li{padding:11px 14px;background:#f9fafc;border:1px solid #eee;border-radius:8px}li:hover{background:#eef9fd}a{color:#00ADD8;text-decoration:none;font-weight:500}a:hover{text-decoration:underline}.go{background:linear-gradient(90deg,#00ADD8,#007D9C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:800}.empty{text-align:center;padding:24px;color:#ccc;border:1px dashed #e4e8f0;border-radius:8px;font-size:.875rem}</style>
+</head>
+<body>
+  <div class="container">
+    <h1><span class="go">Go</span>Link 🔗</h1>
+    <form action="/shorten" method="POST">
+      <input type="url" name="url" placeholder="Paste your long URL here..." required/>
+      <button type="submit">Shorten</button>
+    </form>
+    {{if .}}
+    <ul>
+      {{range .}}
+      <li><a href="/r/{{.Code}}" target="_blank">http://localhost:8080/r/{{.Code}}</a></li>
       {{end}}
-    </div>
-  </body>
+    </ul>
+    {{else}}
+    <div class="empty">No links yet — paste a URL above to get started.</div>
+    {{end}}
+  </div>
+</body>
 </html>
