@@ -1,36 +1,45 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>GoLink URL Shortener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoLink — URL Shortener</title>
     <link rel="stylesheet" href="/static/css/style.css" />
   </head>
 
   <body>
     <div class="container">
-      <h1>GoLink 🔗</h1>
+
+      <div class="header">
+        <h1>Go<span>Link</span></h1>
+        <p class="subtitle">Paste a URL. Get a short link. Done.</p>
+      </div>
 
       <form action="/shorten" method="POST">
         <input
           type="url"
           name="url"
-          placeholder="Paste your long URL here..."
+          placeholder="https://example.com/your/long/url"
           required
         />
         <button type="submit">Shorten</button>
       </form>
 
-      <h2>Generated Links</h2>
-
+      {{if .}}
       <ul>
         {{range .}}
         <li>
-          <a href="/r/{{.Code}}" target="_blank">
-            http://localhost:8080/r/{{.Code}}
-          </a>
+          <a href="/r/{{.Code}}" target="_blank">localhost:8080/r/{{.Code}}</a>
+          <span class="original">{{.URL}}</span>
         </li>
         {{end}}
       </ul>
+      {{else}}
+      <div class="empty">
+        <span>No links yet — shorten something above</span>
+      </div>
+      {{end}}
+
     </div>
   </body>
 </html>
