@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>GoLink URL Shortener</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>GoLink 🔗</h1>
+
+      <form action="/shorten" method="POST">
+        <input
+          type="url"
+          name="url"
+          placeholder="Paste your long URL here..."
+          required
+        />
+        <button type="submit">Shorten</button>
+      </form>
+
+      <h2>Generated Links</h2>
+
+      <ul>
+        {{range .}}
+        <li>
+          <a href="/r/{{.Code}}" target="_blank">
+            http://localhost:8080/r/{{.Code}}
+          </a>
+        </li>
+        {{end}}
+      </ul>
+    </div>
+  </body>
+</html>
