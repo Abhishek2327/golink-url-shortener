@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: golink-url-shortener
+    runtime: go
+    plan: free
+    buildCommand: go build -o server main.go
+    startCommand: ./server
